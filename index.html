@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurora Motors — Fast. Safe. Luxurious.</title>
+  <meta name="description" content="Aurora Motors — Modern car company website template. Responsive, mobile-first, single file." />
+  <style>
+    :root{
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --accent:#0b6df0; /* blue */
+      --accent-2:#ff7a00; /* orange */
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.65);
+      --radius:14px;
+      --shadow: 0 6px 22px rgba(11,109,240,0.08);
+      --max-w:1200px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body {height:100%;}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg),#eef6ff 60%);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:28px 16px;
+      display:flex;
+      justify-content:center;
+    }
+    .site{width:100%;max-width:var(--max-w)}
+
+    /* Nav */
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 6px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:var(--shadow)}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(255,122,0,0.12)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;margin-top:18px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));backdrop-filter:blur(6px);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px}
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:18px}
+    .eyebrow{display:inline-block;background:rgba(11,109,240,0.09);color:var(--accent);padding:7px 12px;border-radius:999px;font-weight:700}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+    .hero-actions{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700}
+    .btn-outline{border:2px solid rgba(11,109,240,0.12);background:transparent;color:var(--accent)}
+
+    /* Models */
+    .models{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:20px}
+    .model{background:var(--card);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(3,7,18,0.04)}
+    .model .img{width:140px;height:86px;border-radius:10px;background:linear-gradient(90deg,#dfefff,#fff0e6);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--muted)}
+    .badge{padding:6px 10px;border-radius:999px;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+    .feature{background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center}
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px 12px;border-radius:12px;background:transparent;display:flex;justify-content:space-between;align-items:center}
+    .muted{color:var(--muted)}
+
+    /* Responsive */
+    @media(min-width:760px){
+      .hero{grid-template-columns:1fr 420px}
+      .hero-grid{grid-template-columns:1fr}
+      h1{font-size:36px}
+      .models{grid-template-columns:repeat(2,1fr)}
+      .features{grid-template-columns:repeat(4,1fr)}
+    }
+    @media(min-width:1024px){
+      .hero-grid{padding-right:18px}
+      .models{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* Small helpers */
+    .small{font-size:13px}
+    .card-title{font-weight:800}
+    .flex{display:flex}
+    .stack{display:flex;flex-direction:column}
+
+    /* subtle animation */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .float{animation:floaty 6s ease-in-out infinite}
+
+    /* contact */
+    form{display:grid;gap:10px}
+    input,textarea,select{padding:12px;border-radius:10px;border:1px solid #e6eefc;background:transparent}
+    .grid-2{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:760px){.grid-2{grid-template-columns:1fr 1fr}}
+
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">AM</div>
+        <div>
+          <div style="font-weight:800">Aurora Motors</div>
+          <div class="small muted">Innovating the drive</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#models">Models</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a class="cta" href="#contact">Book Test Drive</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <span class="eyebrow">New 2026 Collection</span>
+              <h1>Fast. Safe. Luxurious. Drive the future with Aurora Motors.</h1>
+              <p class="lead">Electric & hybrid sedans, SUVs and performance cars designed for comfort, safety and thrilling driving — engineered with sustainable materials and smart tech.</p>
+
+              <div class="hero-actions" style="margin-top:12px">
+                <a class="btn" href="#models" style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border-radius:12px;">Explore Models</a>
+                <a class="btn btn-outline" href="#about">Why Aurora</a>
+              </div>
+
+              <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+                <div class="badge">0% EMI</div>
+                <div class="muted small">Limited-time financing for select models</div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:center">
+              <!-- decorative car illustration (SVG simple) -->
+              <svg class="float" width="320" height="200" viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="640" height="400" rx="18" fill="transparent"/>
+                <path d="M80 250 L150 170 L420 170 L500 250 Z" fill="#fff" stroke="#e6f0ff" stroke-width="2" opacity="0.9"/>
+                <ellipse cx="200" cy="280" rx="44" ry="44" fill="#0b6df0" opacity="0.12"/>
+                <ellipse cx="420" cy="280" rx="44" ry="44" fill="#ff7a00" opacity="0.12"/>
+                <circle cx="200" cy="284" r="22" fill="#0b6df0" opacity="0.14"/>
+                <circle cx="420" cy="284" r="22" fill="#ff7a00" opacity="0.14"/>
+              </svg>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+            <div class="small muted">Free home delivery</div>
+            <div class="small muted">7-year battery warranty</div>
+            <div class="small muted">Nationwide service network</div>
+          </div>
+        </div>
+
+        <!-- right column: quick stats / contact card -->
+        <aside style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow)">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="small muted">Starting at</div>
+                <div style="font-weight:800;font-size:20px">₹ 14.5 Lakh*</div>
+              </div>
+              <div class="small muted">Est. delivery 2-4 weeks</div>
+            </div>
+            <div style="margin-top:12px">
+              <a class="cta" href="#contact">Schedule Test Drive</a>
+            </div>
+          </div>
+
+          <div style="background:linear-gradient(180deg,#fff,#fbfdff);border-radius:12px;padding:14px;box-shadow:0 8px 20px rgba(3,7,18,0.03)">
+            <div style="font-weight:800">Why Customers Love Us</div>
+            <ul class="muted small">
+              <li>Advanced driver assistance</li>
+              <li>Best-in-class range & efficiency</li>
+              <li>Premium interiors made sustainably</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Models -->
+      <section id="models" style="margin-top:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-weight:800;font-size:18px">Our Models</div>
+          <div class="small muted">Updated Nov 30, 2025</div>
+        </div>
+
+        <div class="models">
+          <article class="model">
+            <div class="img">S1</div>
+            <div style="flex:1">
+              <div class="card-title">Aurora S1 — Sedan EV</div>
+              <div class="small muted">Up to 480 km range • 0-100 km/h in 6.2s</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+              <div class="badge">Reserve</div>
+              <a href="#contact" class="small" style="text-decoration:none;color:var(--accent-2);font-weight:700">Book Test Drive →</a>
+            </div>
+          </article>
+
+          <article class="model">
+            <div class="img">X</div>
+            <div style="flex:1">
+              <div class="card-title">Aurora X — SUV Hybrid</div>
+              <div class="small muted">Spacious, family-oriented, AWD option</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+              <div class="badge">Top Seller</div>
+              <a href="#contact" class="small" style="text-decoration:none;color:var(--accent-2);font-weight:700">Locate Dealer →</a>
+            </div>
+          </article>
+
+          <article class="model">
+            <div class="img">R</div>
+            <div style="flex:1">
+              <div class="card-title">Aurora R — Performance</div>
+              <div class="small muted">Sport-tuned, torque vectoring, carbon fiber trims</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+              <div class="badge">Limited</div>
+              <a href="#contact" class="small" style="text-decoration:none;color:var(--accent-2);font-weight:700">Join Waiting List →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Services / Features -->
+      <section id="services" style="margin-top:24px">
+        <div style="font-weight:800;margin-bottom:10px">Services & Technology</div>
+        <div class="features">
+          <div class="feature"><div style="font-weight:800">ADAS</div><div class="muted" style="margin-left:auto">Lane assist, AEB</div></div>
+          <div class="feature"><div style="font-weight:800">Connected App</div><div class="muted" style="margin-left:auto">Remote start, climate</div></div>
+          <div class="feature"><div style="font-weight:800">Battery Care</div><div class="muted" style="margin-left:auto">Fast charging & warranty</div></div>
+          <div class="feature"><div style="font-weight:800">In-house Service</div><div class="muted" style="margin-left:auto">Genuine parts & pickup</div></div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" style="margin-top:24px;display:grid;grid-template-columns:1fr;gap:12px">
+        <div style="background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)">
+          <div style="font-weight:800">About Aurora Motors</div>
+          <p class="muted small">We are a forward-thinking automotive company building electric and hybrid vehicles with a focus on safety, sustainability, and driver delight. Our plants use renewable energy and we partner with local suppliers to reduce the environmental footprint.</p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" style="margin-top:24px;display:grid;grid-template-columns:1fr;gap:12px">
+        <div style="background:linear-gradient(180deg,#fff,#fbfdff);padding:16px;border-radius:12px;box-shadow:var(--shadow)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">Book a Test Drive / Enquiry</div>
+            <div class="small muted">We reply within 1 business day</div>
+          </div>
+
+          <form onsubmit="event.preventDefault();submitForm();" style="margin-top:12px">
+            <div class="grid-2">
+              <input id="name" placeholder="Full name" required />
+              <input id="phone" placeholder="Phone number" required />
+            </div>
+            <div class="grid-2" style="margin-top:6px">
+              <input id="email" placeholder="Email (optional)" />
+              <select id="model-select"><option value="">Interested model (optional)</option><option value="S1">Aurora S1</option><option value="X">Aurora X</option><option value="R">Aurora R</option></select>
+            </div>
+            <textarea id="message" rows="4" placeholder="Message or preferred date/time"></textarea>
+            <div style="display:flex;gap:10px">
+              <button class="cta" type="submit">Send Enquiry</button>
+              <button type="reset" class="btn btn-outline">Reset</button>
+            </div>
+            <div id="note" class="small muted" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        <div class="muted">© Aurora Motors 2025 — All rights reserved</div>
+        <div class="muted">Made with ♥ — Test drive centers nationwide</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function submitForm(){
+      const name=document.getElementById('name').value.trim();
+      const phone=document.getElementById('phone').value.trim();
+      const model=document.getElementById('model-select').value;
+      const note=document.getElementById('note');
+      if(!name||!phone){note.textContent='Please enter name and phone.';return}
+      // Fake submit — in real project you'd call an API
+      note.textContent='Thanks, ' + name + '! Your enquiry for ' + (model||'our range') + ' has been received. We will contact you on ' + phone + '.';
+      // clear form lightly
+      setTimeout(()=>{
+        document.querySelector('form').reset();
+      },2000);
+    }
+  </script>
+</body>
+</html>
